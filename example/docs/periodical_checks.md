@@ -136,7 +136,7 @@ export TMP_GPG_HOME=$(mktemp -d)
 cp ~/.gnupg/*.conf "$TMP_GPG_HOME"/
 gpg --home="$TMP_GPG_HOME" --import /path/to/share_holders_keys/env/*
 gpg --home="$TMP_GPG_HOME" --list-keys --keyid-format LONG --with-colons | sed -n -e '/^pub/{n;p}' | sed -n -E 's/^fpr:([^:]*:){8}([^:]*).*$/\2:6:/p' | gpg --home="$TMP_GPG_HOME" --import-ownertrust
-echo "It works" | gpg --home="$TMP_GPG_HOME" -e -r "$GPG_HW_TOKEN_KEY_ID" | gpg -d
+echo "It works" | gpg --home="$TMP_GPG_HOME" -e -r "$GPG_HW_TOKEN_KEY_ID" | gpg --home="$TMP_GPG_HOME" -d
 ```
 
 If the message `It works` is displayed, then your hardware token is usable. This test is a PASS.  
